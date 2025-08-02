@@ -1,0 +1,1 @@
+{"Code":"AuthorizationQueryParametersError","RequestId":"e303018c3b3d1029688c3b3d-ac177856-1uhgtx-GO-cb-1AZ-F-LFRZ-B-K2-1","HostId":"VVTiUDDNQlHegnmZoPKJKbgNEYGpfXcI","Message":"Query-string authentication version 4 requires the X-Tos-Algorithm, X-Tos-Credential, X-Tos-Signature, X-Tos-Date, X-Tos-SignedHeaders, and X-Tos-Expires parameters.","EC":"0002-00000029"}

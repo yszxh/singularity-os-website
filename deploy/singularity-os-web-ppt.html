@@ -1,0 +1,855 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>奇点OS商业白皮书V4.0 - 您的个人首席AI战略官</title>
+    <link rel="stylesheet" href="https://lf3-cdn-tos.bytecdntp.com/cdn/expire-1-M/tailwindcss/2.2.19/tailwind.min.css">
+    <link rel="stylesheet" href="https://lf6-cdn-tos.bytecdntp.com/cdn/expire-100-M/font-awesome/6.0.0/css/all.min.css">
+    <!-- Particles.js 库 -->
+    <script src="https://cdn.jsdelivr.net/particles.js/2.0.0/particles.min.js"></script>
+    <style>
+        :root {
+            --primary-color: #00f3ff;
+            --secondary-color: #ff00c8;
+            --accent-color: #00ff9d;
+            --dark-bg: #0a0a1a;
+            --darker-bg: #050510;
+            --card-bg: rgba(20, 20, 40, 0.7);
+        }
+        
+        body {
+            background: var(--darker-bg);
+            font-family: "Helvetica Neue", Helvetica, Arial, sans-serif, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei";
+            color: #e0e0ff;
+            overflow-x: hidden;
+        }
+        
+        .hero-bg {
+            background: linear-gradient(135deg, var(--darker-bg) 0%, var(--dark-bg) 100%);
+        }
+        
+        .section-bg-1 {
+            background: linear-gradient(135deg, #0f0c29 0%, #302b63 50%, #24243e 100%);
+        }
+        
+        .section-bg-2 {
+            background: linear-gradient(135deg, #1a2a6c 0%, #b21f1f 50%, #1a2a6c 100%);
+        }
+        
+        .section-bg-3 {
+            background: linear-gradient(135deg, #3a1c71 0%, #d76d77 50%, #ffaf7b 100%);
+        }
+        
+        .section-bg-4 {
+            background: linear-gradient(135deg, #0f2027 0%, #203a43 50%, #2c5364 100%);
+        }
+        
+        .section-bg-5 {
+            background: linear-gradient(135deg, #141e30 0%, #243b55 100%);
+        }
+        
+        .glow-text {
+            text-shadow: 0 0 10px var(--primary-color), 0 0 20px var(--primary-color);
+        }
+        
+        .card {
+            background: var(--card-bg);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            padding: 2rem;
+            box-shadow: 0 0 30px rgba(0, 243, 255, 0.2);
+            border: 1px solid rgba(0, 243, 255, 0.3);
+            transition: all 0.3s ease;
+        }
+        
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 5px 20px rgba(0, 243, 255, 0.3);
+            border-color: var(--primary-color);
+        }
+        
+        .highlight {
+            color: var(--accent-color);
+            font-weight: bold;
+        }
+        
+        .section-title {
+            color: var(--primary-color);
+            font-weight: 700;
+            border-bottom: 2px solid var(--primary-color);
+            padding-bottom: 0.5rem;
+            margin-bottom: 2rem;
+        }
+        
+        .feature-icon {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+            color: var(--primary-color);
+        }
+        
+        .pulse {
+            animation: pulse 2s infinite;
+        }
+        
+        @keyframes pulse {
+            0% {
+                box-shadow: 0 0 0 0 rgba(0, 243, 255, 0.4);
+            }
+            70% {
+                box-shadow: 0 0 0 10px rgba(0, 243, 255, 0);
+            }
+            100% {
+                box-shadow: 0 0 0 0 rgba(0, 243, 255, 0);
+            }
+        }
+        
+        .floating {
+            animation: floating 3s ease-in-out infinite;
+        }
+        
+        @keyframes floating {
+            0% {
+                transform: translateY(0px);
+            }
+            50% {
+                transform: translateY(-10px);
+            }
+            100% {
+                transform: translateY(0px);
+            }
+        }
+        
+        .parallax {
+            background-attachment: fixed;
+            background-position: center;
+            background-repeat: no-repeat;
+            background-size: cover;
+        }
+        
+        .step-number {
+            display: inline-block;
+            width: 50px;
+            height: 50px;
+            line-height: 50px;
+            text-align: center;
+            background: var(--primary-color);
+            color: var(--darker-bg);
+            font-weight: bold;
+            border-radius: 50%;
+            margin-right: 1rem;
+            font-size: 1.5rem;
+        }
+        
+        .comparison-table {
+            width: 100%;
+            border-collapse: separate;
+            border-spacing: 0;
+            margin: 1rem 0;
+        }
+        
+        .comparison-table th {
+            background: rgba(0, 243, 255, 0.2);
+            color: var(--primary-color);
+            padding: 1rem;
+            text-align: center;
+        }
+        
+        .comparison-table td {
+            padding: 1rem;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        
+        .comparison-table tr:last-child td {
+            border-bottom: none;
+        }
+        
+        .comparison-table .limitation {
+            color: #ff6b6b;
+        }
+        
+        .comparison-table .advantage {
+            color: var(--accent-color);
+        }
+        
+        .nav-item {
+            position: relative;
+            padding: 0.5rem 1rem;
+            margin: 0 0.5rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        .nav-item:after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--primary-color);
+            transition: width 0.3s ease;
+        }
+        
+        .nav-item:hover:after {
+            width: 100%;
+        }
+        
+        .nav-item.active:after {
+            width: 100%;
+        }
+        
+        /* Particles.js 容器 */
+        #particles-js {
+            position: fixed;
+            width: 100%;
+            height: 100%;
+            top: 0;
+            left: 0;
+            z-index: -1;
+        }
+        
+        @media (max-width: 768px) {
+            .card {
+                padding: 1rem;
+            }
+            
+            .section-title {
+                font-size: 1.5rem;
+            }
+            
+            .step-container {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+            
+            .step {
+                margin-bottom: 1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Particles.js 容器 -->
+    <div id="particles-js"></div>
+    
+    <!-- 导航栏 -->
+    <nav class="fixed top-0 left-0 right-0 z-50 flex justify-between items-center p-4 bg-black bg-opacity-50 backdrop-blur-lg">
+        <div class="text-2xl font-bold glow-text">奇点OS</div>
+        <div class="hidden md:flex">
+            <div class="nav-item active" data-target="hero">首页</div>
+            <div class="nav-item" data-target="summary">摘要</div>
+            <div class="nav-item" data-target="value">价值</div>
+            <div class="nav-item" data-target="solutions">方案</div>
+            <div class="nav-item" data-target="why">优势</div>
+            <div class="nav-item" data-target="partnership">合作</div>
+            <div class="nav-item" data-target="contact">联系</div>
+        </div>
+        <div class="md:hidden">
+            <i class="fas fa-bars text-2xl"></i>
+        </div>
+    </nav>
+
+    <!-- 主要内容区域 -->
+    <main>
+        <!-- 标题区域 -->
+        <section id="hero" class="hero-bg min-h-screen flex items-center justify-center relative parallax" style="background-image: url('assets/Hero-Background.jpeg');">
+            <div class="container mx-auto px-4 py-20 text-center">
+                <div class="card inline-block max-w-4xl">
+                    <h1 class="text-4xl md:text-6xl font-bold mb-4 glow-text">奇点OS商业白皮书V4.0</h1>
+                    <h2 class="text-2xl md:text-3xl font-semibold mb-6">您的个人首席AI战略官与实战验证增长引擎</h2>
+                    <p class="text-xl mb-2">重新定义个人AI战略伙伴</p>
+                    <p class="text-xl">2025年8月1日</p>
+                </div>
+            </div>
+            <div class="absolute bottom-10 left-1/2 transform -translate-x-1/2 text-3xl text-white animate-bounce">
+                <i class="fas fa-chevron-down"></i>
+            </div>
+        </section>
+
+        <!-- 执行摘要 -->
+        <section id="summary" class="section-bg-1 min-h-screen flex items-center py-20">
+            <div class="container mx-auto px-4">
+                <h2 class="text-3xl md:text-4xl font-bold section-title">执行摘要：不只是AI工具，更是您的个人首席AI战略官</h2>
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+                    <div class="card">
+                        <h3 class="text-2xl font-semibold mb-4">在AI时代，大多数创业者和高价值个人都面临同样的困境</h3>
+                        <ul class="space-y-2">
+                            <li class="flex items-start">
+                                <i class="fas fa-exclamation-circle text-red-500 mt-1 mr-2"></i>
+                                <span>信息过载</span>
+                            </li>
+                            <li class="flex items-start">
+                                <i class="fas fa-exclamation-circle text-red-500 mt-1 mr-2"></i>
+                                <span>决策困难</span>
+                            </li>
+                            <li class="flex items-start">
+                                <i class="fas fa-exclamation-circle text-red-500 mt-1 mr-2"></i>
+                                <span>能力瓶颈</span>
+                            </li>
+                            <li class="flex items-start">
+                                <i class="fas fa-exclamation-circle text-red-500 mt-1 mr-2"></i>
+                                <span>增长焦虑</span>
+                            </li>
+                        </ul>
+                    </div>
+                    <div class="card">
+                        <h3 class="text-2xl font-semibold mb-4 highlight">奇点OS彻底改变了这一现状</h3>
+                        <p class="mb-4">我们不仅是您日常工作的AI助手，更是您的<span class="highlight">个人首席AI战略官</span>——一个能够深度理解您的目标、主动提供战略建议、并确保每个决策都能转化为可验证增长的智能伙伴。</p>
+                        <div class="mt-6">
+                            <h4 class="text-xl font-semibold mb-3">方舟引擎（Ark Engine）</h4>
+                            <p class="mb-3">通过我们专有的AI战略伙伴服务形态，为您提供：</p>
+                            <ul class="space-y-2">
+                                <li class="flex items-start">
+                                    <i class="fas fa-rocket text-accent-color mt-1 mr-2"></i>
+                                    <span><span class="highlight">战略规划</span>：主动发起战略对话，提供前瞻性建议</span>
+                                </li>
+                                <li class="flex items-start">
+                                    <i class="fas fa-check-circle text-accent-color mt-1 mr-2"></i>
+                                    <span><span class="highlight">实战验证</span>：将每个战略决策转化为可执行、可衡量的增长计划</span>
+                                </li>
+                                <li class="flex items-start">
+                                    <i class="fas fa-sync-alt text-accent-color mt-1 mr-2"></i>
+                                    <span><span class="highlight">持续进化</span>：学习您的偏好和目标，不断优化服务模式</span>
+                                </li>
+                                <li class="flex items-start">
+                                    <i class="fas fa-trophy text-accent-color mt-1 mr-2"></i>
+                                    <span><span class="highlight">成果交付</span>：不仅提供想法，更确保结果的实现</span>
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 核心价值主张 -->
+        <section id="value" class="section-bg-2 min-h-screen flex items-center py-20">
+            <div class="container mx-auto px-4">
+                <h2 class="text-3xl md:text-4xl font-bold section-title">核心价值主张：方舟引擎——您的个人首席AI战略官系统</h2>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-8 mb-12">
+                    <div class="card">
+                        <div class="feature-icon text-center">
+                            <i class="fas fa-brain"></i>
+                        </div>
+                        <h3 class="text-2xl font-semibold mb-4 text-center">方舟引擎是什么？</h3>
+                        <p class="text-center">奇点OS的核心技术架构，它不是一个简单的AI工具，而是一个<span class="highlight">个人首席AI战略官系统</span>。</p>
+                    </div>
+                    <div class="card">
+                        <div class="feature-icon text-center">
+                            <i class="fas fa-cogs"></i>
+                        </div>
+                        <h3 class="text-2xl font-semibold mb-4 text-center">四大黄金组合</h3>
+                        <p class="text-center">将您混乱、被动的数字工作区，转变为高效、智能、能自我进化的价值创造中心</p>
+                    </div>
+                </div>
+                
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+                    <div class="card text-center">
+                        <div class="feature-icon">
+                            <i class="fas fa-database"></i>
+                        </div>
+                        <h4 class="text-xl font-semibold mb-3">结构化环境</h4>
+                        <p>将您的信息、知识、目标结构化存储，形成个人智慧资产库</p>
+                    </div>
+                    <div class="card text-center">
+                        <div class="feature-icon">
+                            <i class="fas fa-user-tie"></i>
+                        </div>
+                        <h4 class="text-xl font-semibold mb-3">首席智能助理</h4>
+                        <p>作为您的战略伙伴，主动思考、规划和建议</p>
+                    </div>
+                    <div class="card text-center">
+                        <div class="feature-icon">
+                            <i class="fas fa-robot"></i>
+                        </div>
+                        <h4 class="text-xl font-semibold mb-3">专业AI执行团队</h4>
+                        <p>针对不同任务派遣专业AI代理，确保高质量交付</p>
+                    </div>
+                    <div class="card text-center">
+                        <div class="feature-icon">
+                            <i class="fas fa-book"></i>
+                        </div>
+                        <h4 class="text-xl font-semibold mb-3">SOP化流程</h4>
+                        <p>将成功经验固化为标准流程，实现可复制的增长</p>
+                    </div>
+                </div>
+                
+                <div class="card mt-12">
+                    <h3 class="text-2xl font-semibold mb-6">为什么选择方舟引擎？</h3>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                        <div>
+                            <ul class="space-y-3">
+                                <li class="flex items-start">
+                                    <i class="fas fa-handshake text-accent-color mt-1 mr-2"></i>
+                                    <span><span class="highlight">战略伙伴关系</span>：不同于其他AI工具的被动响应模式，方舟引擎主动与您进行战略对话</span>
+                                </li>
+                                <li class="flex items-start">
+                                    <i class="fas fa-user-cog text-accent-color mt-1 mr-2"></i>
+                                    <span><span class="highlight">个人化定制</span>：深度绑定您的个人目标和知识体系，提供专属服务</span>
+                                </li>
+                            </ul>
+                        </div>
+                        <div>
+                            <ul class="space-y-3">
+                                <li class="flex items-start">
+                                    <i class="fas fa-flask text-accent-color mt-1 mr-2"></i>
+                                    <span><span class="highlight">实战验证</span>：每个战略建议都附带可执行的计划和可衡量的结果指标</span>
+                                </li>
+                                <li class="flex items-start">
+                                    <i class="fas fa-brain text-accent-color mt-1 mr-2"></i>
+                                    <span><span class="highlight">持续进化</span>：系统会不断学习和适应您的工作模式，提供越来越精准的服务</span>
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 核心解决方案 -->
+        <section id="solutions" class="section-bg-3 min-h-screen flex items-center py-20">
+            <div class="container mx-auto px-4">
+                <h2 class="text-3xl md:text-4xl font-bold section-title">核心解决方案：将战略构想转化为实战成果</h2>
+                <div class="card mb-12">
+                    <p class="text-xl">我们将奇点OS的强大技术潜力，封装为三个即插即用的核心解决方案，旨在解决您在知识管理、决策支持和增长执行中最紧迫的痛点。</p>
+                </div>
+                
+                <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+                    <!-- 方案A -->
+                    <div class="card">
+                        <div class="text-center mb-6">
+                            <div class="feature-icon inline-block">
+                                <i class="fas fa-brain"></i>
+                            </div>
+                            <h3 class="text-2xl font-semibold">方案A: 个人级AI知识大脑</h3>
+                        </div>
+                        <div class="mb-6">
+                            <h4 class="text-xl font-semibold mb-3">痛点场景</h4>
+                            <p>信息爆炸时代，您的个人知识、经验、想法散落在各个平台，难以有效利用。当需要某个关键信息时，往往花费大量时间寻找，或者干脆重新创造。</p>
+                        </div>
+                        <div>
+                            <h4 class="text-xl font-semibold mb-3">方舟引擎如何解决</h4>
+                            <ul class="space-y-2">
+                                <li class="flex items-start">
+                                    <i class="fas fa-cloud-download-alt text-accent-color mt-1 mr-2"></i>
+                                    <span><span class="highlight">自动沉淀</span>：自动捕获您在各个平台（邮件、文档、聊天记录等）中的关键信息</span>
+                                </li>
+                                <li class="flex items-start">
+                                    <i class="fas fa-sitemap text-accent-color mt-1 mr-2"></i>
+                                    <span><span class="highlight">智能组织</span>：基于您的个人目标和兴趣，智能组织和关联相关信息</span>
+                                </li>
+                                <li class="flex items-start">
+                                    <i class="fas fa-lightbulb text-accent-color mt-1 mr-2"></i>
+                                    <span><span class="highlight">主动推荐</span>：在您需要时，主动推荐相关的知识和经验</span>
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+                    
+                    <!-- 方案B -->
+                    <div class="card">
+                        <div class="text-center mb-6">
+                            <div class="feature-icon inline-block">
+                                <i class="fas fa-chart-line"></i>
+                            </div>
+                            <h3 class="text-2xl font-semibold">方案B: 战略决策支持系统</h3>
+                        </div>
+                        <div class="mb-6">
+                            <h4 class="text-xl font-semibold mb-3">痛点场景</h4>
+                            <p>面对复杂的商业决策，缺乏数据支持和系统化分析，往往依赖直觉判断，风险较大。</p>
+                        </div>
+                        <div>
+                            <h4 class="text-xl font-semibold mb-3">方舟引擎如何解决</h4>
+                            <ul class="space-y-2">
+                                <li class="flex items-start">
+                                    <i class="fas fa-th-large text-accent-color mt-1 mr-2"></i>
+                                    <span><span class="highlight">多维度分析</span>：整合内外部数据，提供全面的决策支持</span>
+                                </li>
+                                <li class="flex items-start">
+                                    <i class="fas fa-exclamation-triangle text-accent-color mt-1 mr-2"></i>
+                                    <span><span class="highlight">风险评估</span>：模拟不同决策路径的可能结果和风险</span>
+                                </li>
+                                <li class="flex items-start">
+                                    <i class="fas fa-tasks text-accent-color mt-1 mr-2"></i>
+                                    <span><span class="highlight">执行跟踪</span>：将决策转化为具体行动，并跟踪执行效果</span>
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+                    
+                    <!-- 方案C -->
+                    <div class="card">
+                        <div class="text-center mb-6">
+                            <div class="feature-icon inline-block">
+                                <i class="fas fa-rocket"></i>
+                            </div>
+                            <h3 class="text-2xl font-semibold">方案C: 自动化增长执行引擎</h3>
+                        </div>
+                        <div class="mb-6">
+                            <h4 class="text-xl font-semibold mb-3">痛点场景</h4>
+                            <p>有好的想法和计划，但执行困难，缺乏持续的动力和有效的跟踪机制。</p>
+                        </div>
+                        <div>
+                            <h4 class="text-xl font-semibold mb-3">方舟引擎如何解决</h4>
+                            <ul class="space-y-2">
+                                <li class="flex items-start">
+                                    <i class="fas fa-puzzle-piece text-accent-color mt-1 mr-2"></i>
+                                    <span><span class="highlight">计划分解</span>：将复杂目标分解为可执行的小任务</span>
+                                </li>
+                                <li class="flex items-start">
+                                    <i class="fas fa-cogs text-accent-color mt-1 mr-2"></i>
+                                    <span><span class="highlight">自动执行</span>：派遣专业AI代理执行重复性任务</span>
+                                </li>
+                                <li class="flex items-start">
+                                    <i class="fas fa-tachometer-alt text-accent-color mt-1 mr-2"></i>
+                                    <span><span class="highlight">进度跟踪</span>：实时监控进度，并提供调整建议</span>
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 为什么选择我们 -->
+        <section id="why" class="section-bg-4 min-h-screen flex items-center py-20">
+            <div class="container mx-auto px-4">
+                <h2 class="text-3xl md:text-4xl font-bold section-title">为何选择我们：战略伙伴 vs 效率工具</h2>
+                <div class="card mb-12">
+                    <p class="text-xl">在当前的AI市场中，大多数产品都定位为"效率工具"，它们可以帮助您更快地完成某些任务，但无法成为您的战略伙伴。奇点OS与它们的根本区别在于：</p>
+                </div>
+                
+                <div class="overflow-x-auto">
+                    <table class="comparison-table card w-full">
+                        <thead>
+                            <tr>
+                                <th class="text-left">对比维度</th>
+                                <th>工具型AI</th>
+                                <th>奇点OS</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td class="font-semibold">交互模式</td>
+                                <td class="limitation">被动响应</td>
+                                <td class="advantage">主动思考</td>
+                            </tr>
+                            <tr>
+                                <td class="font-semibold">视野范围</td>
+                                <td class="limitation">任务导向</td>
+                                <td class="advantage">全局视野</td>
+                            </tr>
+                            <tr>
+                                <td class="font-semibold">适配性</td>
+                                <td class="limitation">通用性</td>
+                                <td class="advantage">个人定制</td>
+                            </tr>
+                            <tr>
+                                <td class="font-semibold">价值创造</td>
+                                <td class="limitation">短期价值</td>
+                                <td class="advantage">长期价值</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+                
+                <div class="card mt-12">
+                    <h3 class="text-2xl font-semibold mb-6">我们的核心差异化</h3>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                        <div>
+                            <ul class="space-y-3">
+                                <li class="flex items-start">
+                                    <span class="step-number">1</span>
+                                    <span><span class="highlight">全栈战略支持</span>：不仅执行任务，更提供长期战略规划和决策支持</span>
+                                </li>
+                                <li class="flex items-start">
+                                    <span class="step-number">2</span>
+                                    <span><span class="highlight">深度个人化</span>：与您的长期目标和知识体系深度绑定</span>
+                                </li>
+                            </ul>
+                        </div>
+                        <div>
+                            <ul class="space-y-3">
+                                <li class="flex items-start">
+                                    <span class="step-number">3</span>
+                                    <span><span class="highlight">主动性</span>：主动发起战略对话和建议，而非被动响应</span>
+                                </li>
+                                <li class="flex items-start">
+                                    <span class="step-number">4</span>
+                                    <span><span class="highlight">创业导向</span>：专门针对创业者和高价值个人的需求设计</span>
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 合作路径 -->
+        <section id="partnership" class="section-bg-1 min-h-screen flex items-center py-20">
+            <div class="container mx-auto px-4">
+                <h2 class="text-3xl md:text-4xl font-bold section-title">合作路径：三步激活您的个人首席AI战略官</h2>
+                <div class="card mb-12">
+                    <p class="text-xl">我们提供清晰、透明、分阶段的合作模式，确保您的投资快速见到成效。</p>
+                </div>
+                
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                    <div class="card text-center">
+                        <div class="feature-icon">
+                            <i class="fas fa-search"></i>
+                        </div>
+                        <h3 class="text-2xl font-semibold mb-4">第一阶段</h3>
+                        <h4 class="text-xl font-semibold mb-3">战略诊断与方案设计</h4>
+                        <p class="mb-2">(1-2周)</p>
+                        <ul class="text-left space-y-2 mt-4">
+                            <li class="flex items-start">
+                                <i class="fas fa-check text-accent-color mt-1 mr-2"></i>
+                                <span>深度访谈，全面了解您的个人目标、挑战和期望</span>
+                            </li>
+                            <li class="flex items-start">
+                                <i class="fas fa-check text-accent-color mt-1 mr-2"></i>
+                                <span>量身定制专属的"奇点OS"实施方案和预期价值分析报告</span>
+                            </li>
+                        </ul>
+                    </div>
+                    
+                    <div class="card text-center">
+                        <div class="feature-icon">
+                            <i class="fas fa-cogs"></i>
+                        </div>
+                        <h3 class="text-2xl font-semibold mb-4">第二阶段</h3>
+                        <h4 class="text-xl font-semibold mb-3">系统部署与定制</h4>
+                        <p class="mb-2">(2-4周)</p>
+                        <ul class="text-left space-y-2 mt-4">
+                            <li class="flex items-start">
+                                <i class="fas fa-check text-accent-color mt-1 mr-2"></i>
+                                <span>完成奇点OS与您现有数字环境的对接和部署</span>
+                            </li>
+                            <li class="flex items-start">
+                                <i class="fas fa-check text-accent-color mt-1 mr-2"></i>
+                                <span>AI角色、知识库和工作流的精细化定制与调试</span>
+                            </li>
+                        </ul>
+                    </div>
+                    
+                    <div class="card text-center">
+                        <div class="feature-icon">
+                            <i class="fas fa-sync-alt"></i>
+                        </div>
+                        <h3 class="text-2xl font-semibold mb-4">第三阶段</h3>
+                        <h4 class="text-xl font-semibold mb-3">持续优化与赋能</h4>
+                        <p class="mb-2">(长期合作)</p>
+                        <ul class="text-left space-y-2 mt-4">
+                            <li class="flex items-start">
+                                <i class="fas fa-check text-accent-color mt-1 mr-2"></i>
+                                <span>持续的技术支持、系统升级和性能监控</span>
+                            </li>
+                            <li class="flex items-start">
+                                <i class="fas fa-check text-accent-color mt-1 mr-2"></i>
+                                <span>定期提供个人发展洞察报告，共同探索新可能性</span>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 联系方式 -->
+        <section id="contact" class="section-bg-5 min-h-screen flex items-center py-20 parallax" style="background-image: url('assets/CTA-Background.jpeg');">
+            <div class="container mx-auto px-4">
+                <div class="card max-w-4xl mx-auto text-center pulse">
+                    <h2 class="text-3xl md:text-4xl font-bold glow-text mb-6">立即行动</h2>
+                    <h3 class="text-2xl md:text-3xl font-semibold mb-8">预约一次免费的"个人AI战略价值诊断"</h3>
+                    
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-8 mb-10">
+                        <div>
+                            <div class="feature-icon">
+                                <i class="fas fa-building"></i>
+                            </div>
+                            <p class="text-xl">[您的公司名称]</p>
+                        </div>
+                        <div>
+                            <div class="feature-icon">
+                                <i class="fas fa-envelope"></i>
+                            </div>
+                            <p class="text-xl">[您的联系邮箱]</p>
+                        </div>
+                        <div>
+                            <div class="feature-icon">
+                                <i class="fas fa-phone"></i>
+                            </div>
+                            <p class="text-xl">[您的联系电话]</p>
+                        </div>
+                        <div>
+                            <div class="feature-icon">
+                                <i class="fas fa-globe"></i>
+                            </div>
+                            <p class="text-xl">[您的公司网址]</p>
+                        </div>
+                    </div>
+                    
+                    <div class="mt-8">
+                        <button class="bg-primary-color text-darker-bg font-bold py-3 px-8 rounded-full text-lg hover:bg-accent-color transition duration-300">
+                            <i class="fas fa-calendar-check mr-2"></i>立即预约
+                        </button>
+                    </div>
+                    
+                    <p class="mt-10 text-xl">奇点OS - 您的个人首席AI战略官</p>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- 页脚 -->
+    <footer class="bg-darker-bg py-6 text-center">
+        <div class="container mx-auto px-4">
+            <p>&copy; 2025 奇点OS. 保留所有权利.</p>
+        </div>
+    </footer>
+
+    <script>
+        // 初始化 Particles.js
+        document.addEventListener('DOMContentLoaded', function() {
+            if (typeof particlesJS !== 'undefined') {
+                particlesJS('particles-js', {
+                    "particles": {
+                        "number": {
+                            "value": 80,
+                            "density": {
+                                "enable": true,
+                                "value_area": 800
+                            }
+                        },
+                        "color": {
+                            "value": "#00f3ff"
+                        },
+                        "shape": {
+                            "type": "circle",
+                            "stroke": {
+                                "width": 0,
+                                "color": "#000000"
+                            }
+                        },
+                        "opacity": {
+                            "value": 0.5,
+                            "random": true,
+                            "anim": {
+                                "enable": true,
+                                "speed": 1,
+                                "opacity_min": 0.1,
+                                "sync": false
+                            }
+                        },
+                        "size": {
+                            "value": 3,
+                            "random": true,
+                            "anim": {
+                                "enable": true,
+                                "speed": 2,
+                                "size_min": 0.1,
+                                "sync": false
+                            }
+                        },
+                        "line_linked": {
+                            "enable": true,
+                            "distance": 150,
+                            "color": "#00f3ff",
+                            "opacity": 0.4,
+                            "width": 1
+                        },
+                        "move": {
+                            "enable": true,
+                            "speed": 2,
+                            "direction": "none",
+                            "random": true,
+                            "straight": false,
+                            "out_mode": "out",
+                            "bounce": false,
+                            "attract": {
+                                "enable": false,
+                                "rotateX": 600,
+                                "rotateY": 1200
+                            }
+                        }
+                    },
+                    "interactivity": {
+                        "detect_on": "canvas",
+                        "events": {
+                            "onhover": {
+                                "enable": true,
+                                "mode": "grab"
+                            },
+                            "onclick": {
+                                "enable": true,
+                                "mode": "push"
+                            },
+                            "resize": true
+                        },
+                        "modes": {
+                            "grab": {
+                                "distance": 140,
+                                "line_linked": {
+                                    "opacity": 1
+                                }
+                            },
+                            "push": {
+                                "particles_nb": 4
+                            }
+                        }
+                    },
+                    "retina_detect": true
+                });
+            }
+        });
+
+        // 平滑滚动
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                document.querySelector(this.getAttribute('href')).scrollIntoView({
+                    behavior: 'smooth'
+                });
+            });
+        });
+        
+        // 导航栏高亮
+        window.addEventListener('scroll', function() {
+            const sections = document.querySelectorAll('section');
+            const navItems = document.querySelectorAll('.nav-item');
+            
+            let current = '';
+            
+            sections.forEach(section => {
+                const sectionTop = section.offsetTop;
+                const sectionHeight = section.clientHeight;
+                
+                if (window.pageYOffset >= (sectionTop - sectionHeight / 3)) {
+                    current = section.getAttribute('id');
+                }
+            });
+            
+            navItems.forEach(item => {
+                item.classList.remove('active');
+                if (item.getAttribute('data-target') === current) {
+                    item.classList.add('active');
+                }
+            });
+        });
+        
+        // 点击导航项滚动到对应部分
+        document.querySelectorAll('.nav-item').forEach(item => {
+            item.addEventListener('click', function() {
+                const target = this.getAttribute('data-target');
+                const targetElement = document.getElementById(target);
+                if (targetElement) {
+                    window.scrollTo({
+                        top: targetElement.offsetTop - 80,
+                        behavior: 'smooth'
+                    });
+                }
+            });
+        });
+    </script>
+</body>
+</html>

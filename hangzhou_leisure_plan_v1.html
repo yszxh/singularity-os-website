@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>老邹杭州休闲方案：问道龙井，静心西湖</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        body { font-family: 'PingFang SC', 'Microsoft YaHei', sans-serif; }
+        .timeline-item::before {
+            content: '';
+            position: absolute;
+            left: 1.25rem;
+            top: 2rem;
+            bottom: -2rem;
+            width: 2px;
+            background-color: #e5e7eb;
+            transform: translateX(-50%);
+        }
+        .timeline-item:last-child::before {
+            display: none;
+        }
+        .timeline-dot {
+            position: absolute;
+            left: 1.25rem;
+            top: 1rem;
+            height: 1rem;
+            width: 1rem;
+            background-color: #3b82f6;
+            border-radius: 9999px;
+            transform: translateX(-50%);
+        }
+    </style>
+</head>
+<body class="bg-gray-100 text-gray-800">
+    <div class="container mx-auto p-4 md:p-8 max-w-4xl">
+        <header class="text-center mb-12">
+            <h1 class="text-4xl font-bold text-gray-900">问道龙井，静心西湖</h1>
+            <p class="text-xl text-gray-600 mt-2">为您定制的杭州一日深度放松之旅</p>
+        </header>
+
+        <div class="relative pl-10">
+            <!-- 上午 -->
+            <div class="timeline-item pb-12">
+                <div class="timeline-dot"></div>
+                <h2 class="text-2xl font-semibold mb-2">上午 (09:00 - 12:00) · 问道龙井</h2>
+                <div class="bg-white p-6 rounded-lg shadow-md">
+                    <h3 class="text-xl font-bold mb-2">龙井村茶文化溯源</h3>
+                    <p class="text-gray-600 mb-4">从酒店出发，乘坐专车（约40分钟）抵达龙井村核心产区。我们将探访【对白茶社】等口碑老店，在茶艺师的引导下，亲身体验从闻香、观色到品鉴的完整流程，深入了解茶叶背后的匠心与故事。这不仅是放松，更是为您与马云先生的会谈增添一份可分享的文化谈资。</p>
+                    <a href="https://ditu.amap.com/search?query=龙井村对白茶社" target="_blank" class="inline-block bg-blue-500 text-white font-bold py-2 px-4 rounded hover:bg-blue-600 transition-colors">一键导航至龙井村</a>
+                </div>
+            </div>
+
+            <!-- 中午 -->
+            <div class="timeline-item pb-12">
+                <div class="timeline-dot"></div>
+                <h2 class="text-2xl font-semibold mb-2">中午 (12:00 - 13:30) · 村中寻味</h2>
+                <div class="bg-white p-6 rounded-lg shadow-md">
+                    <h3 class="text-xl font-bold mb-2">品尝地道杭帮菜</h3>
+                    <p class="text-gray-600 mb-4">在龙井村内的【龙井菜馆】享用午餐。这家餐厅以其地道的龙井虾仁和本地时令菜肴而闻名，让您在山色之间，品味最纯正的杭州味道。</p>
+                    <a href="https://ditu.amap.com/search?query=龙井菜馆" target="_blank" class="inline-block bg-blue-500 text-white font-bold py-2 px-4 rounded hover:bg-blue-600 transition-colors">一键导航至餐厅</a>
+                </div>
+            </div>
+
+            <!-- 下午 -->
+            <div class="timeline-item pb-12">
+                <div class="timeline-dot"></div>
+                <h2 class="text-2xl font-semibold mb-2">下午 (14:00 - 17:00) · 静心西湖</h2>
+                <div class="bg-white p-6 rounded-lg shadow-md">
+                    <h3 class="text-xl font-bold mb-2">灵隐寺禅踪之旅</h3>
+                    <p class="text-gray-600 mb-4">午后，乘车前往千年古刹【灵隐寺】。避开西湖边的人潮，在古木参天的寺院中漫步，感受“城市山林”的静谧与庄严。这是一次洗涤心灵、补充精神能量的旅程。</p>
+                    <a href="https://ditu.amap.com/search?query=灵隐寺" target="_blank" class="inline-block bg-blue-500 text-white font-bold py-2 px-4 rounded hover:bg-blue-600 transition-colors">一键导航至灵隐寺</a>
+                </div>
+            </div>
+
+            <!-- 傍晚 -->
+            <div class="timeline-item">
+                <div class="timeline-dot"></div>
+                <h2 class="text-2xl font-semibold mb-2">傍晚 (17:30 onwards) · 湖畔夜话</h2>
+                <div class="bg-white p-6 rounded-lg shadow-md">
+                    <h3 class="text-xl font-bold mb-2">告别晚宴</h3>
+                    <p class="text-gray-600 mb-4">在西湖边的【知味观·味庄】享用晚餐。这里不仅能品尝到最经典的杭州名菜，更能欣赏西湖的迷人夜景，为您此次的杭州之行画上一个完美的句号。</p>
+                    <a href="https://ditu.amap.com/search?query=知味观味庄" target="_blank" class="inline-block bg-blue-500 text-white font-bold py-2 px-4 rounded hover:bg-blue-600 transition-colors">一键导航至味庄</a>
+                </div>
+            </div>
+        </div>
+        <footer class="text-center mt-12 text-gray-500">
+            <p>由您的AI幕僚长 普罗米修斯 精心策划</p>
+        </footer>
+    </div>
+</body>
+</html>
